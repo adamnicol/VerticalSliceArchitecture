@@ -43,7 +43,7 @@ app.MapHealthChecks();
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseOutputCache();
-app.MapEndpoints();
+app.MapFeatureEndpoints();
 
 if (app.Environment.IsDevelopment())
 {

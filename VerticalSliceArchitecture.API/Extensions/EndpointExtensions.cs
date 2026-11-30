@@ -4,9 +4,10 @@ namespace VerticalSliceArchitecture.API.Extensions;
 
 public static class EndpointExtensions
 {
-    public static RouteHandlerBuilder RequiresRole(this RouteHandlerBuilder builder, string role)
+    public static TBuilder RequiresRole<TBuilder>(this TBuilder builder, params string[] roles)
+        where TBuilder : IEndpointConventionBuilder
     {
-        return builder.RequireAuthorization(policy => policy.RequireRole(role));
+        return builder.RequireAuthorization(policy => policy.RequireRole(roles));
     }
 
     public static RouteHandlerBuilder WithValidation<TRequest>(this RouteHandlerBuilder builder)

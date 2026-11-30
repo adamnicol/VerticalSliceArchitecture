@@ -10,7 +10,7 @@ internal static class HealthCheckConfiguration
     {
         var builder = services.AddHealthChecks();
 
-        builder.AddDbContextCheck<DatabaseContext>("database", tags: ["ready"]);
+        builder.AddDbContextCheck<DatabaseContext>("database");
 
         return services;
     }
@@ -24,7 +24,7 @@ internal static class HealthCheckConfiguration
 
         app.MapHealthChecks("/health/ready", new HealthCheckOptions
         {
-            Predicate = (check) => check.Tags.Contains("ready")
+            Predicate = (check) => check.Name.Equals("database")
         });
 
         app.MapHealthChecks("/health/detailed", new HealthCheckOptions

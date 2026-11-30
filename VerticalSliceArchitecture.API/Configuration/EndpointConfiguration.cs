@@ -38,7 +38,7 @@ internal static class EndpointConfiguration
         }
     }
 
-    internal static WebApplication MapEndpoints(this WebApplication app)
+    internal static WebApplication MapFeatureEndpoints(this WebApplication app)
     {
         var root = app
             .MapGroup(Constants.RoutePrefix)
