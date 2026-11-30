@@ -1,4 +1,6 @@
-﻿namespace VerticalSliceArchitecture.Domain.ValueObjects;
+﻿using System.Diagnostics;
+
+namespace VerticalSliceArchitecture.Domain.ValueObjects;
 
 public sealed record EmailAddress
 {
@@ -6,6 +8,7 @@ public sealed record EmailAddress
 
     public override string ToString() => Value;
 
+    [DebuggerStepThrough]
     public EmailAddress(string value)
     {
         if (string.IsNullOrWhiteSpace(value) || !value.Contains('@'))
