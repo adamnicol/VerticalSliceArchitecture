@@ -42,9 +42,8 @@ internal static class EndpointConfiguration
     {
         var root = app
             .MapGroup(Constants.RoutePrefix)
+            .WithTimeout(TimeSpan.FromSeconds(30))
             .RequireAuthorization();
-
-        root.WithRequestTimeout(TimeSpan.FromSeconds(30));
 
         var admin = root.MapGroup("/admin")
             .RequiresRole(UserRoles.Administrator);

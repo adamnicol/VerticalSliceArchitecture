@@ -4,6 +4,12 @@ namespace VerticalSliceArchitecture.API.Extensions;
 
 public static class EndpointExtensions
 {
+    public static TBuilder WithTimeout<TBuilder>(this TBuilder builder, TimeSpan timeout)
+        where TBuilder : IEndpointConventionBuilder
+    {
+        return (TBuilder)builder.WithRequestTimeout(timeout);
+    }
+
     public static TBuilder RequiresRole<TBuilder>(this TBuilder builder, params string[] roles)
         where TBuilder : IEndpointConventionBuilder
     {

@@ -2,7 +2,7 @@
 
 namespace VerticalSliceArchitecture.API.Extensions;
 
-public static class WebApplicationExtensions
+public static class MiddlewareExtensions
 {
     public static IApplicationBuilder UseSecurityHeaders(this WebApplication app)
     {
