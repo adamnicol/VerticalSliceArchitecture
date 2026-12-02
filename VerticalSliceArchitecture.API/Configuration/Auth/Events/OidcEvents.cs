@@ -13,30 +13,26 @@ public class OidcEvents(ILoginProvider loginProvider, IClaimsFactory factory) : 
 {
     public override async Task TicketReceived(TicketReceivedContext context)
     {
-        var identity = context.Principal?.Identity as ClaimsIdentity;
-        if (identity == null)
+        if (context.Principal?.Identity is not ClaimsIdentity identity)
         {
             throw new AuthenticationException("Missing claims identity");
         }
 
         var email = identity.FindFirst(ClaimTypes.Email)?.Value;
-        if (string.IsNullOrWhiteSpace(email))
-        {
-            throw new AuthenticationException("Missing email address claim");
-        }
-
-        var emailAddress = new EmailAddress(email);
-        var cancellationToken = context.HttpContext.RequestAborted;
         var identifier = identity.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-        if (!string.IsNullOrWhiteSpace(identifier))
-        {
-            User? user = await loginProvider.GetUser(identifier, emailAddress, cancellationToken);
+        if (string.IsNullOrWhiteSpace(identifier))
+            throw new AuthenticationException("Missing name identifier");
+        if (string.IsNullOrWhiteSpace(email))
+            throw new AuthenticationException("Missing email address claim");
 
-            if (user?.Status == EntityStatus.Active)
-            {
-                identity.AddClaims(factory.CreateClaims(user));
-            }
+        identity.AddClaim(new Claim(ClaimTypes.AuthenticationMethod, context.Scheme.Name));
+
+        User? user = await loginProvider.GetUser(identifier, new EmailAddress(email), context.HttpContext.RequestAborted);
+
+        if (user?.Status == EntityStatus.Active)
+        {
+            identity.AddClaims(factory.CreateClaims(user));
         }
     }
 }
