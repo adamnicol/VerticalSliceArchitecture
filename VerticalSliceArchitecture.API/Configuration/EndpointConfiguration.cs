@@ -45,7 +45,8 @@ internal static class EndpointConfiguration
             .WithTimeout(TimeSpan.FromSeconds(30))
             .RequireAuthorization();
 
-        var admin = root.MapGroup("/admin")
+        var admin = root
+            .MapGroup("/admin")
             .RequiresRole(UserRoles.Administrator);
 
         foreach (IEndpoint endpoint in app.Services.GetRequiredService<IEnumerable<IEndpoint>>())

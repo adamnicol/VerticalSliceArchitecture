@@ -41,6 +41,8 @@ app.UseSecurityHeaders();
 app.UseRequestTimeouts();
 app.UseMaintenanceMode();
 app.UseCsrfProtection();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.MapHealthChecks();
 app.UseAuthentication();
 app.UseAuthorization();
