@@ -5,6 +5,13 @@ namespace VerticalSliceArchitecture.API.Extensions;
 
 public static class ErrorOrExtensions
 {
+    public static Results<NoContent, ProblemHttpResult> ToResult(this ErrorOr<Success> result)
+    {
+        return result.IsError
+            ? GetProblemDetails(result)
+            : TypedResults.NoContent();
+    }
+
     public static Results<NoContent, ProblemHttpResult> ToResult(this ErrorOr<Updated> result)
     {
         return result.IsError
