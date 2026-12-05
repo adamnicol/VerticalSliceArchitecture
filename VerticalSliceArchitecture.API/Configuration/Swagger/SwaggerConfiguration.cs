@@ -23,7 +23,7 @@ internal static class SwaggerConfiguration
             options.CustomSchemaIds(x => x.FullName);
             options.OperationFilter<FeatureTagFilter>();
 
-            foreach (var provider in authentication?.Providers ?? [])
+            foreach (var provider in authentication?.OpenIdConnect ?? [])
             {
                 if (provider.Enabled)
                 {
@@ -33,14 +33,14 @@ internal static class SwaggerConfiguration
         });
     }
 
-    private static void AddOidcProvider(this SwaggerGenOptions options, OidcSettings provider)
+    private static void AddOidcProvider(this SwaggerGenOptions options, OpenIdConnectSettings provider)
     {
-        string basePath = provider.Authority.TrimEnd('/');
+        string basePath = provider.Issuer.TrimEnd('/');
         string? authPath = provider.AuthorizationPath?.TrimStart('/');
         string? tokenPath = provider.TokenPath?.TrimStart('/');
 
-        options.OperationFilter<SecurityRequirementFilter>(provider.Identifier);
-        options.AddSecurityDefinition(provider.Identifier, new OpenApiSecurityScheme
+        options.OperationFilter<SecurityRequirementFilter>(provider.Name);
+        options.AddSecurityDefinition(provider.Name, new OpenApiSecurityScheme
         {
             Type = SecuritySchemeType.OAuth2,
             Description = provider.DisplayName,

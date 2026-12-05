@@ -32,7 +32,7 @@ internal static class AuthConfiguration
 
         auth.AddCookie(settings);
         auth.AddJwtBearer(settings);
-        auth.AddExternalProviders(settings);
+        auth.AddOidcProviders(settings);
 
         auth.AddPolicyScheme(DefaultScheme, DefaultScheme, options =>
         {
@@ -67,20 +67,20 @@ internal static class AuthConfiguration
         });
     }
 
-    private static void AddExternalProviders(this AuthenticationBuilder auth, AuthenticationSettings settings)
+    private static void AddOidcProviders(this AuthenticationBuilder auth, AuthenticationSettings settings)
     {
-        var providers = settings.Providers.Where(x => x.Enabled);
+        var providers = settings.OpenIdConnect.Where(x => x.Enabled);
 
-        foreach (OidcSettings provider in providers)
+        foreach (OpenIdConnectSettings provider in providers)
         {
-            string identifier = provider.Identifier.ToLowerInvariant();
+            string scheme = provider.Name.ToLowerInvariant();
 
-            auth.AddOpenIdConnect(identifier, options =>
+            auth.AddOpenIdConnect(scheme, options =>
             {
-                options.Authority = provider.Authority;
+                options.Authority = provider.Issuer;
                 options.ClientId = provider.ClientId;
                 options.ClientSecret = provider.ClientSecret;
-                options.CallbackPath = provider.CallbackPath ?? $"/signin-oidc/{identifier}";
+                options.CallbackPath = provider.CallbackPath ?? $"/signin-oidc/{scheme}";
 
                 options.Scope.Add("openid");
                 options.Scope.Add("email");

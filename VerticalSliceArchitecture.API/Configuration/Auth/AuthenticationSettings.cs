@@ -4,8 +4,8 @@ public sealed class AuthenticationSettings
 {
     public bool LocalLoginEnabled { get; set; } = true;
     public string? KeyVaultEndpoint { get; set; }
-    public OidcSettings[] Providers { get; set; } = [];
     public JwtBearerSettings JwtBearer { get; set; } = new();
+    public OpenIdConnectSettings[] OpenIdConnect { get; set; } = [];
 }
 
 public sealed class JwtBearerSettings
@@ -16,13 +16,13 @@ public sealed class JwtBearerSettings
     public string Audience { get; set; } = string.Empty;
 }
 
-public sealed class OidcSettings
+public sealed class OpenIdConnectSettings
 {
     public bool Enabled { get; set; }
 
-    public string Identifier { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
     public string DisplayName { get; set; } = string.Empty;
-    public string Authority { get; set; } = string.Empty;
+    public string Issuer { get; set; } = string.Empty;
     public string ClientId { get; set; } = string.Empty;
     public string ClientSecret { get; set; } = string.Empty;
 

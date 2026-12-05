@@ -8,12 +8,7 @@ public class Handler(IOptions<AuthenticationSettings> settings) : IRequestHandle
 {
     public async Task<ErrorOr<AuthenticationConfig>> HandleAsync(CancellationToken cancellationToken)
     {
-        if (settings == null)
-        {
-            return Error.Unexpected("Not configured.");
-        }
-
-        var providers = settings.Value.Providers.Where(p => p.Enabled);
+        var providers = settings.Value.OpenIdConnect.Where(p => p.Enabled);
 
         return new AuthenticationConfig()
         {
@@ -22,9 +17,9 @@ public class Handler(IOptions<AuthenticationSettings> settings) : IRequestHandle
 
             Providers = providers.Select(x => new ExternalProvider()
             {
-                Identifier = x.Identifier.ToLower(),
+                Name = x.Name.ToLower(),
                 DisplayName = x.DisplayName,
-                LoginPath = $"{Constants.RoutePrefix}/auth/login/{x.Identifier.ToLowerInvariant()}"
+                LoginPath = $"{Constants.RoutePrefix}/auth/login/{x.Name.ToLowerInvariant()}"
             })
         };
     }

@@ -9,7 +9,7 @@ public class AuthenticationConfig
 
 public class ExternalProvider
 {
-    public required string Identifier { get; set; }
+    public required string Name { get; set; }
     public required string DisplayName { get; set; }
     public required string LoginPath { get; set; }
 }
