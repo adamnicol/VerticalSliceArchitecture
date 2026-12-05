@@ -77,7 +77,7 @@ internal static class AuthConfiguration
 
             auth.AddOpenIdConnect(scheme, options =>
             {
-                options.Authority = provider.Issuer;
+                options.Authority = provider.Authority;
                 options.ClientId = provider.ClientId;
                 options.ClientSecret = provider.ClientSecret;
                 options.CallbackPath = provider.CallbackPath ?? $"/signin-oidc/{scheme}";

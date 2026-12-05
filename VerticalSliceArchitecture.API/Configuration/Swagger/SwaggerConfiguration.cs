@@ -35,7 +35,7 @@ internal static class SwaggerConfiguration
 
     private static void AddOidcProvider(this SwaggerGenOptions options, OpenIdConnectSettings provider)
     {
-        string basePath = provider.Issuer.TrimEnd('/');
+        string basePath = provider.Authority.TrimEnd('/');
         string? authPath = provider.AuthorizationPath?.TrimStart('/');
         string? tokenPath = provider.TokenPath?.TrimStart('/');
 

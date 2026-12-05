@@ -6,6 +6,6 @@ public class JwtEvents : JwtBearerEvents
 {
     public override Task TokenValidated(TokenValidatedContext context)
     {
-        throw new NotImplementedException();
+        return Task.CompletedTask;
     }
 }
