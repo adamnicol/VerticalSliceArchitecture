@@ -50,7 +50,7 @@ internal static class AuthConfiguration
             options.Cookie.HttpOnly = true;
             options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
             options.Cookie.SameSite = SameSiteMode.Lax;
-            options.ExpireTimeSpan = TimeSpan.FromHours(8);
+            options.ExpireTimeSpan = TimeSpan.FromHours(1);
             options.SlidingExpiration = true;
 
             options.Events.OnRedirectToLogin = context =>
