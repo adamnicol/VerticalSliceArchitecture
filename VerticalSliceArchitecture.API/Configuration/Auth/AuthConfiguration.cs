@@ -121,6 +121,9 @@ internal static class AuthConfiguration
             .Where(x => x.Enabled)
             .Select(x => x.Name.ToLowerInvariant()));
 
+        if (schemes.Count == 0)
+            throw new InvalidOperationException("No authentication schemes found.");
+
         var builder = new AuthorizationPolicyBuilder()
             .RequireAuthenticatedUser()
             .AddAuthenticationSchemes(schemes.ToArray());
