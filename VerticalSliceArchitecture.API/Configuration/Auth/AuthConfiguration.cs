@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using VerticalSliceArchitecture.API.Configuration.Auth;
 using VerticalSliceArchitecture.API.Configuration.Auth.Providers;
@@ -9,8 +9,6 @@ namespace VerticalSliceArchitecture.API.Configuration.Auth;
 
 internal static class AuthConfiguration
 {
-    private const string DefaultScheme = "Any";
-
     internal static void AddAuthentication(this IServiceCollection services, IConfigurationManager configuration)
     {
         var settings = configuration
@@ -19,28 +17,20 @@ internal static class AuthConfiguration
 
         if (settings != null)
         {
-            services.AddAuthentication(settings);
-        }
-    }
-
-    private static void AddAuthentication(this IServiceCollection services, AuthenticationSettings settings)
-    {
-        var auth = services.AddAuthentication(options =>
-        {
-            options.DefaultScheme = DefaultScheme;
-        });
-
-        auth.AddCookie(settings);
-        auth.AddJwtBearer(settings);
-        auth.AddOidcProviders(settings);
-
-        auth.AddPolicyScheme(DefaultScheme, DefaultScheme, options =>
-        {
-            options.ForwardDefaultSelector = context =>
+            var auth = services.AddAuthentication(options =>
             {
-                return GetPolicyScheme(context, settings);
-            };
-        });
+                options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+            });
+
+            auth.AddCookie(settings);
+            auth.AddJwtBearer(settings);
+            auth.AddOidcProviders(settings);
+
+            services.AddAuthorization(options =>
+            {
+                options.DefaultPolicy = CreatePolicy(settings);
+            });
+        }
     }
 
     private static void AddCookie(this AuthenticationBuilder auth, AuthenticationSettings settings)
@@ -100,12 +90,14 @@ internal static class AuthConfiguration
 
     private static void AddJwtBearer(this AuthenticationBuilder auth, AuthenticationSettings settings)
     {
-        if (settings.JwtBearer.Enabled)
+        var providers = settings.JwtBearer.Where(x => x.Enabled);
+
+        foreach (JwtBearerSettings provider in providers)
         {
-            auth.AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, options =>
+            auth.AddJwtBearer(provider.Name.ToLowerInvariant(), options =>
             {
-                options.Authority = settings.JwtBearer.Authority;
-                options.Audience = settings.JwtBearer.Audience;
+                options.Authority = provider.Authority;
+                options.Audience = provider.Audience;
                 options.SaveToken = true;
                 options.RequireHttpsMetadata = true;
                 options.MapInboundClaims = true;
@@ -115,19 +107,24 @@ internal static class AuthConfiguration
         }
     }
 
-    private static string GetPolicyScheme(HttpContext context, AuthenticationSettings settings)
+    private static AuthorizationPolicy CreatePolicy(AuthenticationSettings settings)
     {
-        if (settings.JwtBearer.Enabled)
-        {
-            string authorization = context.Request.Headers.Authorization.ToString();
+        var schemes = new List<string>();
 
-            if (authorization.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
-            {
-                return JwtBearerDefaults.AuthenticationScheme;
-            }
+        if (settings.LocalLoginEnabled || 
+            settings.OpenIdConnect.Any(x => x.Enabled))
+        {
+            schemes.Add(CookieAuthenticationDefaults.AuthenticationScheme);
         }
 
-        return CookieAuthenticationDefaults.AuthenticationScheme;
+        schemes.AddRange(settings.JwtBearer
+            .Where(x => x.Enabled)
+            .Select(x => x.Name.ToLowerInvariant()));
+
+        var builder = new AuthorizationPolicyBuilder()
+            .RequireAuthenticatedUser()
+            .AddAuthenticationSchemes(schemes.ToArray());
+
+        return builder.Build();
     }
 }
-

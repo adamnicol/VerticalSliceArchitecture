@@ -4,7 +4,7 @@ public sealed class AuthenticationSettings
 {
     public bool LocalLoginEnabled { get; set; } = true;
     public string? KeyVaultEndpoint { get; set; }
-    public JwtBearerSettings JwtBearer { get; set; } = new();
+    public JwtBearerSettings[] JwtBearer { get; set; } = [];
     public OpenIdConnectSettings[] OpenIdConnect { get; set; } = [];
 }
 
@@ -12,6 +12,7 @@ public sealed class JwtBearerSettings
 {
     public bool Enabled { get; set; }
 
+    public string Name { get; set; } = string.Empty;
     public string Authority { get; set; } = string.Empty;
     public string Audience { get; set; } = string.Empty;
 }
