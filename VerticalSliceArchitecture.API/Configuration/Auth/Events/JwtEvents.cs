@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 
-namespace VerticalSliceArchitecture.API.Configuration.Auth.Providers;
+namespace VerticalSliceArchitecture.API.Configuration.Auth.Events;
 
 public class JwtEvents : JwtBearerEvents
 {

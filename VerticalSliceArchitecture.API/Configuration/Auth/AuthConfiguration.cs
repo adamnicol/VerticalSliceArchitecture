@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 using VerticalSliceArchitecture.API.Configuration.Auth;
-using VerticalSliceArchitecture.API.Configuration.Auth.Providers;
+using VerticalSliceArchitecture.API.Configuration.Auth.Events;
 
 namespace VerticalSliceArchitecture.API.Configuration.Auth;
 
@@ -22,8 +22,8 @@ internal static class AuthConfiguration
                 options.DefaultScheme = CookieAuthenticationDefaults.AuthenticationScheme;
             });
 
-            auth.AddCookie(settings);
-            auth.AddJwtBearer(settings);
+            auth.AddCookieAuth();
+            auth.AddJwtProviders(settings);
             auth.AddOidcProviders(settings);
 
             services.AddAuthorization(options =>
@@ -33,10 +33,11 @@ internal static class AuthConfiguration
         }
     }
 
-    private static void AddCookie(this AuthenticationBuilder auth, AuthenticationSettings settings)
+    private static void AddCookieAuth(this AuthenticationBuilder auth)
     {
         auth.AddCookie(CookieAuthenticationDefaults.AuthenticationScheme, options =>
         {
+            options.Cookie.Name = "__Host-auth";
             options.Cookie.HttpOnly = true;
             options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
             options.Cookie.SameSite = SameSiteMode.Lax;
@@ -88,7 +89,7 @@ internal static class AuthConfiguration
         }
     }
 
-    private static void AddJwtBearer(this AuthenticationBuilder auth, AuthenticationSettings settings)
+    private static void AddJwtProviders(this AuthenticationBuilder auth, AuthenticationSettings settings)
     {
         var providers = settings.JwtBearer.Where(x => x.Enabled);
 

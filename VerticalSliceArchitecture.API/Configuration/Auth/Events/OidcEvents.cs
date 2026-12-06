@@ -7,7 +7,7 @@ using VerticalSliceArchitecture.Domain.Entities;
 using VerticalSliceArchitecture.Domain.Enums;
 using VerticalSliceArchitecture.Infrastructure.Database.Providers.Contracts;
 
-namespace VerticalSliceArchitecture.API.Configuration.Auth.Providers;
+namespace VerticalSliceArchitecture.API.Configuration.Auth.Events;
 
 public class OidcEvents(ILoginProvider loginProvider, IClaimsFactory factory) : OpenIdConnectEvents
 {

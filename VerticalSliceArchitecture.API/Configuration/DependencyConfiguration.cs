@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using VerticalSliceArchitecture.API.Configuration.Auth.Claims;
-using VerticalSliceArchitecture.API.Configuration.Auth.Providers;
+using VerticalSliceArchitecture.API.Configuration.Auth.Events;
 using VerticalSliceArchitecture.Domain.Entities;
 using VerticalSliceArchitecture.Infrastructure.Database.Providers;
 using VerticalSliceArchitecture.Infrastructure.Database.Providers.Contracts;
