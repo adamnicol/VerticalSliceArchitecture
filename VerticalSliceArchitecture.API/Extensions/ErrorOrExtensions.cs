@@ -5,6 +5,16 @@ namespace VerticalSliceArchitecture.API.Extensions;
 
 public static class ErrorOrExtensions
 {
+    public static Results<Ok<T>, ProblemHttpResult> ToResult<T>(this ErrorOr<T> result)
+    {
+        if (result.IsError)
+            return GetProblemDetails(result);
+        if (result.Value is null)
+            return GetProblemDetails<T>(Error.NotFound());
+
+        return TypedResults.Ok(result.Value);
+    }
+
     public static Results<NoContent, ProblemHttpResult> ToResult(this ErrorOr<Success> result)
     {
         return result.IsError
@@ -24,13 +34,6 @@ public static class ErrorOrExtensions
         return result.IsError
             ? GetProblemDetails(result)
             : TypedResults.Created();
-    }
-
-    public static Results<Ok<T>, ProblemHttpResult> ToResult<T>(this ErrorOr<T> result)
-    {
-        return result.IsError
-            ? GetProblemDetails(result)
-            : TypedResults.Ok(result.Value);
     }
 
     private static ProblemHttpResult GetProblemDetails<T>(ErrorOr<T> result)
