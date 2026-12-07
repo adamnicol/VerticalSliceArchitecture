@@ -1,6 +1,4 @@
-﻿
-
-using VerticalSliceArchitecture.API.Features.Users.GetUserList;
+﻿using VerticalSliceArchitecture.API.Features.Users.GetUserList;
 using VerticalSliceArchitecture.Domain.Entities;
 
 namespace VerticalSliceArchitecture.UnitTests.Tests.Users;
@@ -29,12 +27,12 @@ public class GetUserListTests
     ];
 
     [Fact]
-    public async Task GetUserList()
+    public async Task TestGetUserList()
     {
-        var context = HandlerContextFactory.GetHandlerContext();
+        var context = DbContextFactory.CreateContext();
 
-        context.Database.Users.AddRange(users);
-        await context.Database.SaveChangesAsync(TestContext.Current.CancellationToken);
+        context.Users.AddRange(users);
+        await context.SaveChangesAsync(TestContext.Current.CancellationToken);
 
         var handler = new Handler(context);
         var request = new Request();

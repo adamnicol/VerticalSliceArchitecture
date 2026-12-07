@@ -10,18 +10,19 @@ public class CreateUserTests
     [Fact]
     public async Task CreateUser()
     {
-        var context = HandlerContextFactory.GetHandlerContext();
+        var context = DbContextFactory.CreateContext();
+        var logger = LoggerFactory.CreateLogger<Handler>();
         var hasher = new PasswordHasher<User>();
 
-        var handler = new Handler(context, hasher);
+        var handler = new Handler(context, hasher, logger);
         var request = new Request("user@domain.com", "password");
 
         var response = await handler.HandleAsync(request, TestContext.Current.CancellationToken);
 
         Assert.True(response.IsSuccess);
 
-        var users = await context.Database.Users.ToListAsync(TestContext.Current.CancellationToken);
-        
+        var users = await context.Users.ToListAsync(TestContext.Current.CancellationToken);
+
         var user = Assert.Single(users);
 
         Assert.NotNull(user.PasswordHash);

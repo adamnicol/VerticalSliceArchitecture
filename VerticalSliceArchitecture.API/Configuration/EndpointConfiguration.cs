@@ -31,7 +31,7 @@ internal static class EndpointConfiguration
     {
         foreach (Type type in assembly.DefinedTypes)
         {
-            if (type is { IsClass: true, IsAbstract: false } && type.IsAssignableTo(typeof(IRequestHandler)))
+            if (type.IsClass && type.IsAssignableTo(typeof(IRequestHandler)))
             {
                 services.Add(ServiceDescriptor.Transient(type, type));
             }

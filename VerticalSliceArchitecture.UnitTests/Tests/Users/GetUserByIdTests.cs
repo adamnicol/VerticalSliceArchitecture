@@ -11,20 +11,20 @@ public class GetUserByIdTests
         var user = new User()
         {
             UserId = Guid.NewGuid(),
-            EmailAddress = new ("user@domain.com"),
+            EmailAddress = new("user@domain.com"),
             PasswordHash = "password"
         };
 
-        var context = HandlerContextFactory.GetHandlerContext();
+        var context = DbContextFactory.CreateContext();
 
-        context.Database.Users.Add(user);
-        await context.Database.SaveChangesAsync(TestContext.Current.CancellationToken);
+        context.Users.Add(user);
+        await context.SaveChangesAsync(TestContext.Current.CancellationToken);
 
         var handler = new Handler(context);
         var request = new Request(user.UserId);
 
         var response = await handler.HandleAsync(request, TestContext.Current.CancellationToken);
 
-        Assert.Equal(user.EmailAddress.Value, response.Value.Email);
+        Assert.Equal(user.EmailAddress.Value, response.Value?.Email);
     }
 }

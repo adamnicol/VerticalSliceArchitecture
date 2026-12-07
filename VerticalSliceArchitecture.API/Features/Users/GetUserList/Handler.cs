@@ -1,19 +1,20 @@
-﻿using VerticalSliceArchitecture.Infrastructure.Database.Queries;
+﻿using VerticalSliceArchitecture.Infrastructure.Database;
+using VerticalSliceArchitecture.Infrastructure.Database.Queries;
 
 namespace VerticalSliceArchitecture.API.Features.Users.GetUserList;
 
-public class Handler(IHandlerContext context) : RequestHandler(context)
+public class Handler(DatabaseContext database) : IRequestHandler
 {
-    public async Task<ErrorOr<Response>> HandleAsync(Request req, CancellationToken ct)
+    public async Task<ErrorOr<Response>> HandleAsync(Request request, CancellationToken cancellation)
     {
-        var total = await Database.Users.Active().CountAsync(ct);
-        var users = await Database.Users
+        var total = await database.Users.Active().CountAsync(cancellation);
+        var users = await database.Users
             .AsNoTracking()
             .Active()
             .OrderBy(user => user.UserId)
-            .Skip((req.Page - 1) * req.PageSize)
-            .Take(req.PageSize)
-            .ToListAsync(ct);
+            .Skip((request.Page - 1) * request.PageSize)
+            .Take(request.PageSize)
+            .ToListAsync(cancellation);
 
         return new Response()
         {

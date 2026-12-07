@@ -15,7 +15,6 @@ internal static class DependencyConfiguration
         services.AddScoped<OidcEvents>();
 
         services.AddScoped<IUserContext, UserContext>();
-        services.AddScoped<IHandlerContext, HandlerContext>();
         services.AddScoped<ILoginProvider, LoginProvider>();
         services.AddScoped<IClaimsFactory, ClaimsFactory>();
 

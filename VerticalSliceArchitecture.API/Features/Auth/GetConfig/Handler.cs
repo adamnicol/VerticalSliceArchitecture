@@ -6,7 +6,7 @@ namespace VerticalSliceArchitecture.API.Features.Auth.GetConfig;
 
 public class Handler(IOptions<AuthenticationSettings> settings) : IRequestHandler
 {
-    public async Task<ErrorOr<AuthenticationConfig>> HandleAsync(CancellationToken cancellationToken)
+    public async Task<ErrorOr<AuthenticationConfig>> HandleAsync(CancellationToken cancellation)
     {
         var providers = settings.Value.OpenIdConnect.Where(p => p.Enabled);
 

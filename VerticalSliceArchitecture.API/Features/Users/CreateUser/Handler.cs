@@ -1,15 +1,19 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using VerticalSliceArchitecture.Domain.Entities;
+using VerticalSliceArchitecture.Infrastructure.Database;
 
 namespace VerticalSliceArchitecture.API.Features.Users.CreateUser;
 
-public class Handler(IHandlerContext context, IPasswordHasher<User> hasher) : RequestHandler(context)
+public class Handler(
+    DatabaseContext database, 
+    IPasswordHasher<User> hasher, 
+    ILogger<Handler> logger) : IRequestHandler
 {
-    public async Task<ErrorOr<Created>> HandleAsync(Request req, CancellationToken ct)
+    public async Task<ErrorOr<Created>> HandleAsync(Request request, CancellationToken cancellation)
     {
-        var email = new EmailAddress(req.Email);
+        var email = new EmailAddress(request.Email);
 
-        if (await Database.Users.AnyAsync(user => user.EmailAddress == email, ct))
+        if (await database.Users.AnyAsync(user => user.EmailAddress == email, cancellation))
         {
             return Error.Conflict();
         }
@@ -20,12 +24,12 @@ public class Handler(IHandlerContext context, IPasswordHasher<User> hasher) : Re
             EmailAddress = email,
         };
 
-        user.PasswordHash = hasher.HashPassword(user, req.Password);
+        user.PasswordHash = hasher.HashPassword(user, request.Password);
 
-        Database.Users.Add(user);
-        await Database.SaveChangesAsync(ct);
+        database.Users.Add(user);
+        await database.SaveChangesAsync(cancellation);
 
-        Log.Information("New account created for {Email}", email);
+        logger.LogInformation("New account created for {Email}", email);
 
         return Result.Created;
     }

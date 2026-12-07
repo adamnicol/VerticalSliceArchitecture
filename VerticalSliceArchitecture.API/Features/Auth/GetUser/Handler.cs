@@ -2,7 +2,7 @@
 
 public class Handler(IUserContext user) : IRequestHandler
 {
-    public async Task<ErrorOr<Response>> HandleAsync(CancellationToken cancellationToken)
+    public async Task<ErrorOr<Response>> HandleAsync(CancellationToken cancellation)
     {
         return new Response()
         {
