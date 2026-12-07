@@ -20,12 +20,14 @@ public static class MiddlewareExtensions
         return app.UseMiddleware<MaintenanceMiddleware>();
     }
 
-    public static void UseCompression(this WebApplication app)
+    public static IApplicationBuilder UseCompression(this WebApplication app)
     {
         var settings = app.Services.GetRequiredService<IOptions<AppSettings>>();
         if (settings.Value.CompressResponses)
         {
             app.UseResponseCompression();
         }
+
+        return app;
     }
 }
