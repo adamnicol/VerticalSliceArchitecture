@@ -2,16 +2,16 @@
 
 namespace VerticalSliceArchitecture.API.Features.Users.GetUserList;
 
-public class Endpoint : IEndpoint
+public class GetUserListEndpoint : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
         app.MapGet("/users", async (
-            [AsParameters] Request request,
-            Handler handler,
-            CancellationToken cancellationToken) =>
+            [AsParameters] GetUserListRequest request,
+            GetUserListHandler handler,
+            CancellationToken cancellation) =>
         {
-            var response = await handler.HandleAsync(request, cancellationToken);
+            var response = await handler.HandleAsync(request, cancellation);
             return response.ToResult();
         })
             .RequiresRole(UserRoles.Administrator);

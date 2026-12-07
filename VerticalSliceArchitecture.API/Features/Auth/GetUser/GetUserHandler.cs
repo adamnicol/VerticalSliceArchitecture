@@ -1,10 +1,10 @@
 ﻿namespace VerticalSliceArchitecture.API.Features.Auth.GetUser;
 
-public class Handler(IUserContext user) : IRequestHandler
+public class GetUserHandler(IUserContext user) : IRequestHandler
 {
-    public async Task<ErrorOr<Response>> HandleAsync(CancellationToken cancellation)
+    public async Task<ErrorOr<GetUserResponse>> HandleAsync(CancellationToken cancellation)
     {
-        return new Response()
+        return new GetUserResponse()
         {
             UserId = user.UserId,
             EmailAddress = user.EmailAddress,

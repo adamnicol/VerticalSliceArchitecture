@@ -34,8 +34,8 @@ public class GetUserListTests
         context.Users.AddRange(users);
         await context.SaveChangesAsync(TestContext.Current.CancellationToken);
 
-        var handler = new Handler(context);
-        var request = new Request();
+        var handler = new GetUserListHandler(context);
+        var request = new GetUserListRequest();
 
         var response = await handler.HandleAsync(request, TestContext.Current.CancellationToken);
 

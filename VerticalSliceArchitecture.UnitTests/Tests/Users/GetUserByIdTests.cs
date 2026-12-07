@@ -20,8 +20,8 @@ public class GetUserByIdTests
         context.Users.Add(user);
         await context.SaveChangesAsync(TestContext.Current.CancellationToken);
 
-        var handler = new Handler(context);
-        var request = new Request(user.UserId);
+        var handler = new GetUserByIdHandler(context);
+        var request = new GetUserByIdRequest(user.UserId);
 
         var response = await handler.HandleAsync(request, TestContext.Current.CancellationToken);
 

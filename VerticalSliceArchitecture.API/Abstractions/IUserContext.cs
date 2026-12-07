@@ -2,7 +2,7 @@
 
 public interface IUserContext
 {
-    Guid UserId { get; }
-    string? EmailAddress { get; }
-    bool Administrator { get; }
+    public Guid UserId { get; }
+    public string? EmailAddress { get; }
+    public bool Administrator { get; }
 }

@@ -2,15 +2,15 @@
 
 namespace VerticalSliceArchitecture.API.Features.Auth.GetUser;
 
-internal class Endpoint : IEndpoint
+internal class GetUserEndpoint : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
         app.MapGet("/auth/user", async (
-            Handler handler,
-            CancellationToken cancellationToken) =>
+            GetUserHandler handler,
+            CancellationToken cancellation) =>
         {
-            var response = await handler.HandleAsync(cancellationToken);
+            var response = await handler.HandleAsync(cancellation);
             return response.ToResult();
         })
             .CacheOutput(CachePolicy.PerUser);

@@ -1,6 +1,6 @@
 ﻿namespace VerticalSliceArchitecture.API.Features.Auth.GetUser;
 
-public class Response
+public class GetUserResponse
 {
     public Guid UserId { get; set; }
     public string? EmailAddress { get; set; }

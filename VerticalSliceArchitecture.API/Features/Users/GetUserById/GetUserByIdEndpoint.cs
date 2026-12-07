@@ -2,17 +2,17 @@
 
 namespace VerticalSliceArchitecture.API.Features.Users.GetUserById;
 
-public class Endpoint : IEndpoint
+public class GetUserByIdEndpoint : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
         app.MapGet("/users/{id}", async (
             Guid id,
-            Handler handler,
-            CancellationToken cancellationToken) =>
+            GetUserByIdHandler handler,
+            CancellationToken cancellation) =>
         {
-            var request = new Request(id);
-            var response = await handler.HandleAsync(request, cancellationToken);
+            var request = new GetUserByIdRequest(id);
+            var response = await handler.HandleAsync(request, cancellation);
 
             return response.ToResult();
         })

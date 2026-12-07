@@ -4,13 +4,13 @@ using VerticalSliceArchitecture.API.Configuration.Auth;
 
 namespace VerticalSliceArchitecture.API.Features.Auth.GetConfig;
 
-public class Handler(IOptions<AuthenticationSettings> settings) : IRequestHandler
+public class GetConfigHandler(IOptions<AuthenticationSettings> settings) : IRequestHandler
 {
-    public async Task<ErrorOr<AuthenticationConfig>> HandleAsync(CancellationToken cancellation)
+    public async Task<ErrorOr<GetConfigResponse>> HandleAsync(CancellationToken cancellation)
     {
         var providers = settings.Value.OpenIdConnect.Where(p => p.Enabled);
 
-        return new AuthenticationConfig()
+        return new GetConfigResponse()
         {
             LocalLoginEnabled = settings.Value.LocalLoginEnabled,
             LocalLoginPath = $"{Constants.RoutePrefix}/auth/login",

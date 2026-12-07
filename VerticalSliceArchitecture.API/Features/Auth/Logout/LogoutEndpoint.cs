@@ -3,7 +3,7 @@ using VerticalSliceArchitecture.API.Configuration;
 
 namespace VerticalSliceArchitecture.API.Features.Auth.Logout;
 
-internal class Endpoint : IEndpoint
+internal class LogoutEndpoint : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {

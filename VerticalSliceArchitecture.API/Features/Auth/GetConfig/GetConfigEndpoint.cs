@@ -2,15 +2,15 @@
 
 namespace VerticalSliceArchitecture.API.Features.Auth.GetConfig;
 
-internal class Endpoint : IEndpoint
+internal class GetConfigEndpoint : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {
         app.MapGet("/auth/config", async (
-            Handler handler, 
-            CancellationToken cancellationToken) =>
+            GetConfigHandler handler, 
+            CancellationToken cancellation) =>
         {
-            var response = await handler.HandleAsync(cancellationToken);
+            var response = await handler.HandleAsync(cancellation);
             return response.ToResult();
         })
             .AllowAnonymous()

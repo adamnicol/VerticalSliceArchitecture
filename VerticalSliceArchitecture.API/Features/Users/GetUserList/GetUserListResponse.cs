@@ -2,7 +2,7 @@
 
 namespace VerticalSliceArchitecture.API.Features.Users.GetUserList;
 
-public record Response : PaginatedResponse<UserDto>;
+public record GetUserListResponse : PaginatedResponse<UserDto>;
 
 public class UserDto
 {

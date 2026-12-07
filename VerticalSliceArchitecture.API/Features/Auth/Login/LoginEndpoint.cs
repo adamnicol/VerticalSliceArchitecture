@@ -5,7 +5,7 @@ using VerticalSliceArchitecture.API.Configuration.Auth;
 
 namespace VerticalSliceArchitecture.API.Features.Auth.Login;
 
-internal class Endpoint(IOptions<AuthenticationSettings> settings) : IEndpoint
+internal class LoginEndpoint(IOptions<AuthenticationSettings> settings) : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
     {

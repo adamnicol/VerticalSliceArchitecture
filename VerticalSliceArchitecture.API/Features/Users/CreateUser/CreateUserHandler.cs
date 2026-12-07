@@ -4,12 +4,12 @@ using VerticalSliceArchitecture.Infrastructure.Database;
 
 namespace VerticalSliceArchitecture.API.Features.Users.CreateUser;
 
-public class Handler(
+public class CreateUserHandler(
     DatabaseContext database, 
     IPasswordHasher<User> hasher, 
-    ILogger<Handler> logger) : IRequestHandler
+    ILogger<CreateUserHandler> logger) : IRequestHandler
 {
-    public async Task<ErrorOr<Created>> HandleAsync(Request request, CancellationToken cancellation)
+    public async Task<ErrorOr<Created>> HandleAsync(CreateUserRequest request, CancellationToken cancellation)
     {
         var email = new EmailAddress(request.Email);
 

@@ -2,9 +2,9 @@
 
 namespace VerticalSliceArchitecture.API.Features.Users.CreateUser;
 
-public class Validator : AbstractValidator<Request>
+public class CreateUserValidator : AbstractValidator<CreateUserRequest>
 {
-    public Validator()
+    public CreateUserValidator()
     {
         RuleFor(x => x.Email)
             .NotEmpty()

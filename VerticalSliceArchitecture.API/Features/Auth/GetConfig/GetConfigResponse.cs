@@ -1,6 +1,6 @@
 ﻿namespace VerticalSliceArchitecture.API.Features.Auth.GetConfig;
 
-public class AuthenticationConfig
+public class GetConfigResponse
 {
     public bool LocalLoginEnabled { get; set; }
     public required string LocalLoginPath { get; set; }

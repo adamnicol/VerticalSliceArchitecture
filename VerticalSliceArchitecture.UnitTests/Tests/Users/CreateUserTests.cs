@@ -11,11 +11,11 @@ public class CreateUserTests
     public async Task CreateUser()
     {
         var context = DbContextFactory.CreateContext();
-        var logger = LoggerFactory.CreateLogger<Handler>();
+        var logger = LoggerFactory.CreateLogger<CreateUserHandler>();
         var hasher = new PasswordHasher<User>();
 
-        var handler = new Handler(context, hasher, logger);
-        var request = new Request("user@domain.com", "password");
+        var handler = new CreateUserHandler(context, hasher, logger);
+        var request = new CreateUserRequest("user@domain.com", "password");
 
         var response = await handler.HandleAsync(request, TestContext.Current.CancellationToken);
 

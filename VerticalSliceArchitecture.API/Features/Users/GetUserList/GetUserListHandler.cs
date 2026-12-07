@@ -3,9 +3,9 @@ using VerticalSliceArchitecture.Infrastructure.Database.Queries;
 
 namespace VerticalSliceArchitecture.API.Features.Users.GetUserList;
 
-public class Handler(DatabaseContext database) : IRequestHandler
+public class GetUserListHandler(DatabaseContext database) : IRequestHandler
 {
-    public async Task<ErrorOr<Response>> HandleAsync(Request request, CancellationToken cancellation)
+    public async Task<ErrorOr<GetUserListResponse>> HandleAsync(GetUserListRequest request, CancellationToken cancellation)
     {
         var total = await database.Users.Active().CountAsync(cancellation);
         var users = await database.Users
@@ -16,7 +16,7 @@ public class Handler(DatabaseContext database) : IRequestHandler
             .Take(request.PageSize)
             .ToListAsync(cancellation);
 
-        return new Response()
+        return new GetUserListResponse()
         {
             Results = users.Select(UserDto.Create),
             Total = total,
