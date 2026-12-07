@@ -9,7 +9,14 @@ public class HeadersMiddleware(RequestDelegate next)
         headers["X-Frame-Options"] = "DENY";
         headers["X-Content-Type-Options"] = "nosniff";
 
-        headers["Cache-Control"] = "no-cache, no-store, max-age=0, must-revalidate";
+        if (context.Request.Path.StartsWithSegments("/assets"))
+        {
+            headers["Cache-Control"] = "public, max-age=31536000, immutable";
+        }
+        else
+        {
+            headers["Cache-Control"] = "no-cache, no-store, max-age=0, must-revalidate";
+        }
 
         await next(context);
     }
