@@ -21,10 +21,10 @@ public class OidcEvents(ILoginProvider loginProvider, IClaimsFactory factory) : 
         var email = identity.FindFirst(ClaimTypes.Email)?.Value;
         var identifier = identity.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
+        if (string.IsNullOrWhiteSpace(email))
+            throw new AuthenticationException("Missing email claim");
         if (string.IsNullOrWhiteSpace(identifier))
             throw new AuthenticationException("Missing name identifier");
-        if (string.IsNullOrWhiteSpace(email))
-            throw new AuthenticationException("Missing email address claim");
 
         identity.AddClaim(new Claim(ClaimTypes.AuthenticationMethod, context.Scheme.Name));
 

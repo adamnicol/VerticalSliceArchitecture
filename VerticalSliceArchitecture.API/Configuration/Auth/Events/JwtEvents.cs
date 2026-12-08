@@ -2,10 +2,12 @@
 
 namespace VerticalSliceArchitecture.API.Configuration.Auth.Events;
 
-public class JwtEvents : JwtBearerEvents
+public class JwtEvents(ILogger<JwtEvents> logger) : JwtBearerEvents
 {
-    public override Task TokenValidated(TokenValidatedContext context)
+    public override Task AuthenticationFailed(AuthenticationFailedContext context)
     {
+        logger.LogInformation("Authentication failed: {Message}", context.Exception.Message);
+
         return Task.CompletedTask;
     }
 }
