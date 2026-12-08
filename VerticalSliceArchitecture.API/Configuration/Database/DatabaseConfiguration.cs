@@ -13,7 +13,7 @@ internal static class DatabaseConfiguration
 
     private static IServiceCollection AddDefaultDatabase(this IServiceCollection services) 
     {
-        return services.AddDbContext<DatabaseContext>((sp, options) =>
+        return services.AddDbContextFactory<DatabaseContext>((sp, options) =>
         {
             var connectionStrings = sp.GetRequiredService<IOptions<ConnectionStrings>>();
 
