@@ -1,3 +1,3 @@
 ﻿namespace VerticalSliceArchitecture.API.Features.Users.GetUserById;
 
-public record GetUserByIdesponse(Guid UserId, string Email);
+public record GetUserByIdResponse(Guid UserId, string Email);
