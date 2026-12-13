@@ -18,7 +18,6 @@ services.AddAuthorization();
 services.AddRequestTimeouts();
 services.AddErrorConfiguration();
 services.AddLoggingConfiguration();
-services.AddValidation();
 services.AddHealthCheckConfiguration();
 services.AddSettings();
 services.AddCompression();

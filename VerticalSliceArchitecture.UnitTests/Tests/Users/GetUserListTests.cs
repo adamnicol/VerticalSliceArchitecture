@@ -35,7 +35,7 @@ public class GetUserListTests
         await context.SaveChangesAsync(TestContext.Current.CancellationToken);
 
         var handler = new GetUserListHandler(context);
-        var request = new GetUserListRequest();
+        var request = new GetUserListRequest() { Page = 1, PageSize = 10 };
 
         var response = await handler.HandleAsync(request, TestContext.Current.CancellationToken);
 

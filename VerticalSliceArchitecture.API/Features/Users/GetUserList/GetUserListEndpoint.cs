@@ -14,6 +14,7 @@ public class GetUserListEndpoint : IEndpoint
             var response = await handler.HandleAsync(request, cancellation);
             return response.ToResult();
         })
+            .WithValidation<PaginatedRequest>()
             .RequiresRole(UserRoles.Administrator);
     }
 }
