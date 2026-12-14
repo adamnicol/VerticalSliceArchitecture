@@ -3,7 +3,7 @@ using VerticalSliceArchitecture.Domain.Entities;
 
 namespace VerticalSliceArchitecture.API.Configuration.Auth.Claims;
 
-internal class ClaimsFactory : IClaimsFactory
+public class ClaimsFactory : IClaimsFactory
 {
     public IEnumerable<Claim> CreateClaims(User user)
     {

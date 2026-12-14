@@ -3,7 +3,7 @@ using VerticalSliceArchitecture.Domain.Entities;
 
 namespace VerticalSliceArchitecture.UnitTests.Tests.Users;
 
-public class GetUserListTests
+public class GetUserListTests(TestApplicationFactory factory) : IClassFixture<TestApplicationFactory>
 {
     private readonly List<User> users = [
         new User()
@@ -29,16 +29,15 @@ public class GetUserListTests
     [Fact]
     public async Task TestGetUserList()
     {
-        var context = DbContextFactory.CreateContext();
+        using var client = factory.CreateClient();
+        using var database = factory.CreateDbContext();
 
-        context.Users.AddRange(users);
-        await context.SaveChangesAsync(TestContext.Current.CancellationToken);
+        database.Users.AddRange(users);
+        await database.SaveChangesAsync(TestContext.Current.CancellationToken);
 
-        var handler = new GetUserListHandler(context);
-        var request = new GetUserListRequest() { Page = 1, PageSize = 10 };
+        var response = await client.GetAsync<GetUserListResponse>("/users?page=1&pageSize=10");
 
-        var response = await handler.HandleAsync(request, TestContext.Current.CancellationToken);
-
-        Assert.Equal(3, response.Value.Returned);
+        Assert.NotNull(response);
+        Assert.Equal(3, response.Returned);
     }
 }

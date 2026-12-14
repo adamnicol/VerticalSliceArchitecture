@@ -3,7 +3,7 @@ using VerticalSliceArchitecture.Domain.Entities;
 
 namespace VerticalSliceArchitecture.UnitTests.Tests.Users;
 
-public class GetUserByIdTests
+public class GetUserByIdTests(TestApplicationFactory factory) : IClassFixture<TestApplicationFactory>
 {
     [Fact]
     public async Task GetUserById()
@@ -15,16 +15,14 @@ public class GetUserByIdTests
             PasswordHash = "password"
         };
 
-        var context = DbContextFactory.CreateContext();
+        using var client = factory.CreateClient();
+        using var database = factory.CreateDbContext();
 
-        context.Users.Add(user);
-        await context.SaveChangesAsync(TestContext.Current.CancellationToken);
+        database.Users.Add(user);
+        await database.SaveChangesAsync(TestContext.Current.CancellationToken);
 
-        var handler = new GetUserByIdHandler(context);
-        var request = new GetUserByIdRequest(user.UserId);
+        var response = await client.GetAsync<GetUserByIdResponse>($"/users/{user.UserId}");
 
-        var response = await handler.HandleAsync(request, TestContext.Current.CancellationToken);
-
-        Assert.Equal(user.EmailAddress.Value, response.Value?.Email);
+        Assert.Equal(user.EmailAddress.Value, response?.Email);
     }
 }

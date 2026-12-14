@@ -34,10 +34,13 @@ internal static class DatabaseConfiguration
 
     internal static WebApplication RunMigrations(this WebApplication app)
     {
-        using var scope = app.Services.CreateScope();
+        if (!app.Environment.IsEnvironment("Testing"))
         {
-            var context = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
-            context.Database.Migrate();
+            using var scope = app.Services.CreateScope();
+            {
+                var context = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
+                context.Database.Migrate();
+            }
         }
 
         return app;
