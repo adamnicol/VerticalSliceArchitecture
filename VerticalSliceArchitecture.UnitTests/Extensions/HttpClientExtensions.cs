@@ -1,4 +1,4 @@
-﻿namespace VerticalSliceArchitecture.UnitTests.Extensions;
+﻿namespace VerticalSliceArchitecture.Tests.Extensions;
 
 internal static class HttpClientExtensions
 {

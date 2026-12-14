@@ -1,6 +1,6 @@
 ﻿using VerticalSliceArchitecture.API.Configuration;
 
-namespace VerticalSliceArchitecture.UnitTests.Common;
+namespace VerticalSliceArchitecture.Tests.Common;
 
 internal static class Helpers
 {

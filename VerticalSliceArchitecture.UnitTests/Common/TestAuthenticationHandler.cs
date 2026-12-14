@@ -6,7 +6,7 @@ using System.Text.Encodings.Web;
 using VerticalSliceArchitecture.API.Configuration.Auth.Claims;
 using VerticalSliceArchitecture.Domain.Entities;
 
-namespace VerticalSliceArchitecture.UnitTests.Common;
+namespace VerticalSliceArchitecture.Tests.Common;
 
 public class TestAuthenticationHandler : AuthenticationHandler<AuthenticationSchemeOptions>
 {

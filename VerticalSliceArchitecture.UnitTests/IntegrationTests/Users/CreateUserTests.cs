@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using VerticalSliceArchitecture.API.Features.Users.CreateUser;
 using VerticalSliceArchitecture.Domain.Entities;
 
-namespace VerticalSliceArchitecture.UnitTests.Tests.Users;
+namespace VerticalSliceArchitecture.Tests.IntegrationTests.Users;
 
 public class CreateUserTests(TestApplicationFactory factory) : IClassFixture<TestApplicationFactory>
 {

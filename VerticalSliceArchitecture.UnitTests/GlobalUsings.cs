@@ -1,2 +1,2 @@
-﻿global using VerticalSliceArchitecture.UnitTests.Common;
-global using VerticalSliceArchitecture.UnitTests.Extensions;
+﻿global using VerticalSliceArchitecture.Tests.Common;
+global using VerticalSliceArchitecture.Tests.Extensions;

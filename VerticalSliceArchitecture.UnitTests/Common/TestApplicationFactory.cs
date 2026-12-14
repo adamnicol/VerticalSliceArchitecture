@@ -9,7 +9,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using VerticalSliceArchitecture.Infrastructure.Database;
 
-namespace VerticalSliceArchitecture.UnitTests.Common;
+namespace VerticalSliceArchitecture.Tests.Common;
 
 public class TestApplicationFactory : WebApplicationFactory<Program>
 {

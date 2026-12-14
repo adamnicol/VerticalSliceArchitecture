@@ -1,7 +1,7 @@
 ﻿using VerticalSliceArchitecture.API.Features.Users.GetUserById;
 using VerticalSliceArchitecture.Domain.Entities;
 
-namespace VerticalSliceArchitecture.UnitTests.Tests.Users;
+namespace VerticalSliceArchitecture.Tests.IntegrationTests.Users;
 
 public class GetUserByIdTests(TestApplicationFactory factory) : IClassFixture<TestApplicationFactory>
 {

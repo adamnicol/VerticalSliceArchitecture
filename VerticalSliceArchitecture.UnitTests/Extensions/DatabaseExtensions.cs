@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using VerticalSliceArchitecture.Infrastructure.Database;
 
-namespace VerticalSliceArchitecture.UnitTests.Extensions;
+namespace VerticalSliceArchitecture.Tests.Extensions;
 
 internal static class DatabaseExtensions
 {

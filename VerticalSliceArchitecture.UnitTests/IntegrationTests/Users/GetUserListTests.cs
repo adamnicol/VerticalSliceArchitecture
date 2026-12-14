@@ -1,7 +1,7 @@
 ﻿using VerticalSliceArchitecture.API.Features.Users.GetUserList;
 using VerticalSliceArchitecture.Domain.Entities;
 
-namespace VerticalSliceArchitecture.UnitTests.Tests.Users;
+namespace VerticalSliceArchitecture.Tests.IntegrationTests.Users;
 
 public class GetUserListTests(TestApplicationFactory factory) : IClassFixture<TestApplicationFactory>
 {
