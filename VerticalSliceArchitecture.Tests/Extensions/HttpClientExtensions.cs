@@ -14,7 +14,7 @@ internal static class HttpClientExtensions
         return await response.Content.ReadFromJsonAsync<TResponse>(cancellation);
     }
 
-    internal static async Task PostAsync<TContent>(this HttpClient client, string uri, TContent body)
+    internal static async Task PostAsync(this HttpClient client, string uri, object? body = null)
     {
         var path = Helpers.GetFullPath(uri);
         var content = JsonContent.Create(body);
@@ -25,7 +25,7 @@ internal static class HttpClientExtensions
         response.EnsureSuccessStatusCode();
     }
 
-    internal static async Task<TResponse?> PostAsync<TContent, TResponse>(this HttpClient client, string uri, TContent body)
+    internal static async Task<TResponse?> PostAsync<TResponse>(this HttpClient client, string uri, object? body = null)
     {
         var path = Helpers.GetFullPath(uri);
         var content = JsonContent.Create(body);

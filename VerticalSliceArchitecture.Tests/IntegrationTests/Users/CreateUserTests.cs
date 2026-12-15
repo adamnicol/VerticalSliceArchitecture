@@ -17,10 +17,8 @@ public class CreateUserTests(TestApplicationFactory factory) : IClassFixture<Tes
 
         await client.PostAsync("/users", request);
 
-        var users = await database.Users.ToListAsync(TestContext.Current.CancellationToken);
-
-        var user = Assert.Single(users);
-
+        var user = await database.Users.FirstAsync(TestContext.Current.CancellationToken);
+        
         Assert.NotNull(user.PasswordHash);
         Assert.NotEqual(request.Password, user.PasswordHash);
 

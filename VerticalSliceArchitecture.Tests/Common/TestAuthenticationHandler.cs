@@ -22,8 +22,8 @@ public class TestAuthenticationHandler : AuthenticationHandler<AuthenticationSch
         var user = new User() 
         { 
             UserId = Guid.NewGuid(),
-            Administrator = true,
             EmailAddress = new ("test@localhost.com"),
+            Administrator = true,
         };
 
         var factory = new ClaimsFactory();

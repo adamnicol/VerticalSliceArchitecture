@@ -27,8 +27,6 @@ public class TestApplicationFactory : WebApplicationFactory<Program>
 
     private void ConfigureDatabase(IServiceCollection services)
     {
-        services.RemoveAll<DatabaseContext>();
-        services.RemoveAll<DbContextOptions<DatabaseContext>>();
         services.RemoveAll<IDbContextFactory<DatabaseContext>>();
         services.RemoveAll<IDbContextOptionsConfiguration<DatabaseContext>>();
 

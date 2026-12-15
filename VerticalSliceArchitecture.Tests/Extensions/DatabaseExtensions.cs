@@ -7,15 +7,16 @@ namespace VerticalSliceArchitecture.Tests.Extensions;
 
 internal static class DatabaseExtensions
 {
-    internal static DatabaseContext CreateDbContext(this WebApplicationFactory<Program> factory)
-    {
-        var service = factory.Services.GetRequiredService<IDbContextFactory<DatabaseContext>>();
-        return service.CreateDbContext();
-    }
-
-    internal static async Task ResetDatabaseAsync(this DatabaseContext context)
+    internal static async Task ResetAsync(this DatabaseContext context)
     {
         await context.Database.EnsureDeletedAsync(TestContext.Current.CancellationToken);
         await context.Database.EnsureCreatedAsync(TestContext.Current.CancellationToken);
+    }
+
+    internal static DatabaseContext CreateDbContext(this WebApplicationFactory<Program> factory)
+    {
+        var service = factory.Services.GetRequiredService<IDbContextFactory<DatabaseContext>>();
+
+        return service.CreateDbContext();
     }
 }
