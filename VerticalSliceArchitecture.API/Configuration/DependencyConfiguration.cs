@@ -11,6 +11,7 @@ internal static class DependencyConfiguration
 {
     internal static IServiceCollection AddDependencies(this IServiceCollection services)
     {
+        services.AddScoped<CookieEvents>();
         services.AddScoped<JwtEvents>();
         services.AddScoped<OidcEvents>();
 
