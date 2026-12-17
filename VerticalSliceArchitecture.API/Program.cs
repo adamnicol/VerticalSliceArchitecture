@@ -7,13 +7,15 @@ using VerticalSliceArchitecture.API.Configuration.RateLimiting;
 using VerticalSliceArchitecture.API.Configuration.Swagger;
 
 var builder = WebApplication.CreateBuilder(args);
+
+var config = builder.Configuration;
 var services = builder.Services;
 
 services.AddEndpoints();
 services.AddEndpointsApiExplorer();
 services.AddDependencies();
 services.AddDatabases();
-services.AddAuthentication(builder.Configuration);
+services.AddAuthentication(config);
 services.AddAuthorization();
 services.AddRequestTimeouts();
 services.AddErrorConfiguration();
@@ -23,15 +25,18 @@ services.AddSettings();
 services.AddCompression();
 services.AddCachePolicies();
 services.AddRateLimiters();
-services.AddSwagger(builder.Configuration);
+services.AddSwagger(config);
+services.AddForwardedHeaders(config);
 services.AddHttpContextAccessor();
 
 var app = builder.Build();
 
+app.UseForwardedHeaders();
+
 if (!app.Environment.IsDevelopment())
 {
-    app.UseHsts();
     app.UseExceptionHandler();
+    app.UseHsts();
 }
 
 app.UseHttpsRedirection();
